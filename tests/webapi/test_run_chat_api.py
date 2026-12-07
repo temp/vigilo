@@ -271,7 +271,8 @@ async def test_context_names_the_runs_own_stages_after_the_job_is_edited(
     assert r.status_code == 200, r.text
     await _post(client, user_token, run["id"], "which stages run?")
     await _settle()
-    assert "preset: vuln" in seen[0]
+    assert ("optional stages: supply-chain analysis off, integrity analysis off, "
+            "patches off") in seen[0]
 
 
 async def test_send_to_agents_offered_for_your_messages_that_sent_nothing(
